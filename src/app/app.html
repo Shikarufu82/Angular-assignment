@@ -1,0 +1,53 @@
+<app-navbar [count]="cartCount()" (openCart)="toggleCart()"></app-navbar>
+
+<h1 style="text-align: center; margin: 20px 0">បញ្ជីទំនិញ</h1>
+<div class="search-container">
+  <input 
+    type="text" 
+    placeholder="🔍 ស្វែងរកឈ្មោះផលិតផល..." 
+    (input)="onSearch($event)"
+    class="search-input"
+  />
+</div>
+<div class="product-grid">
+  @for (item of filteredProducts(); track item.id) {
+    <div class="card">
+      <img [src]="item.image" [alt]="item.title" />
+      <h3>{{ item.title }}</h3>
+      <p class="category">{{ item.category }}</p>
+      <p class="price">{{ item.price }}</p>
+      <button class="buy-btn" (click)="addToCart(item)">Buy</button>
+    </div>
+  }
+</div>
+@if (isCartOpen()) {
+  <div class="backdrop" (click)="toggleCart()"></div>
+
+  <aside class="cart-sidebar">
+    <div class="sidebar-header">
+      <h2>🛒 កន្ត្រកទំនិញរបស់អ្នក</h2>
+      <button class="close-btn" (click)="toggleCart()">✖</button>
+    </div>
+    <div class="sidebar-body">
+      @for (item of cartItems(); track $index) {
+        <div class="cart-item">
+          <img [src]="item.image" [alt]="item.title" />
+          <div class="item-info">
+            <h4>{{ item.title }}</h4>
+            <p class="item-price">{{ item.price }}</p>
+          </div>
+          <button class="remove-btn" (click)="removeFromCart($index)">លុប</button>
+        </div>
+      } @empty {
+        <p class="empty-msg">មិនទាន់មានទំនិញក្នុងកន្ត្រកនៅឡើយទេ!</p>
+      }
+    </div>
+    <div class="sidebar-footer">
+      <div class="total-row">
+        <span>សរុប (Total):</span>
+        <span class="total-amount">{{ totalPrice() }}</span>
+      </div>
+      <button class="checkout-btn" [disabled]="cartItems().length === 0">បន្តទៅការទូទាត់ប្រាក់</button>
+    </div>
+  </aside>
+}
